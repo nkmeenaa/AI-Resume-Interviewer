@@ -17,7 +17,7 @@ const Landing = () => {
         <Stats />
         <Features />
         <Workflow />
-        <Testimonials />
+        {/* <Testimonials /> */}
         <FAQ />
         <CTA />
       </main>
