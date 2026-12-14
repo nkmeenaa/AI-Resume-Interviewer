@@ -5,10 +5,16 @@ const resumeRepository = require('../../repositories/resumeRepository')
 const analyzeResume = require('./analyzeResume')
 const deleteResume = require('./deleteResume')
 
-const uploadResume = async (userId, file) => {
+const MAX_JD_LENGTH = 6000
+
+const uploadResume = async (userId, file, rawJobDescription = '') => {
   if (!file) {
     throw new AppError('Resume file is required.', 400)
   }
+
+  const jobDescription = String(rawJobDescription || '')
+    .trim()
+    .slice(0, MAX_JD_LENGTH)
 
   let resume
 
@@ -20,11 +26,12 @@ const uploadResume = async (userId, file) => {
       fileName: file.filename,
       filePath: file.path,
       fileSize: file.size,
+      jobDescription,
       status: 'analyzing',
     })
 
-    // Analyze resume using AI
-    const analysis = await analyzeResume(file.path)
+    // Analyze resume using AI (with optional job description)
+    const analysis = await analyzeResume(file.path, jobDescription)
 
     // Save analysis
     const updatedResume = await resumeRepository.updateResume(resume._id, {

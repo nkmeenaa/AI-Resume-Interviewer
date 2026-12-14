@@ -44,8 +44,8 @@ const Resume = () => {
     return (
       <DashboardLayout>
         <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-800 border-t-indigo-500" />
-          <h1 className="text-lg font-medium text-slate-400">Loading resume analysis…</h1>
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600" />
+          <h1 className="text-lg font-medium text-slate-600">Loading resume analysis…</h1>
         </div>
       </DashboardLayout>
     )
@@ -53,13 +53,13 @@ const Resume = () => {
 
   return (
     <DashboardLayout>
-      <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-8 px-2 py-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="rounded-[2rem] border border-slate-800 bg-slate-950/80 p-8 shadow-[0_30px_70px_-40px_rgba(15,23,42,0.9)] backdrop-blur-sm">
+        <div className="rounded-[2rem] border border-slate-200/90 bg-white p-8 shadow-xs">
           <ResumeHeader />
         </div>
 
-        {/* Upload + Library (only when viewing the general resume page) */}
+        {/* Upload + Library */}
         {!resumeId && (
           <div className="grid gap-8 xl:grid-cols-[1.4fr_0.9fr] xl:items-start">
             <ResumeUploader
@@ -68,9 +68,9 @@ const Resume = () => {
             />
 
             <div className="space-y-6">
-              <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-lg">
-                <h2 className="text-xl font-semibold text-white">Resume Library</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs">
+                <h2 className="text-xl font-semibold text-slate-900">Resume Library</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   Browse recent resumes and view detailed analysis from your uploaded files.
                 </p>
               </div>
@@ -92,12 +92,12 @@ const Resume = () => {
           </div>
         )}
 
-        {/* Empty state when a specific resume has no analysis yet */}
+        {/* Empty state */}
         {resumeId && !analysis && (
-          <div className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-slate-800 bg-slate-900 p-12 text-center shadow-lg">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-800/80">
+          <div className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-slate-200 bg-white p-12 text-center shadow-xs">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100">
               <svg
-                className="h-7 w-7 text-slate-500"
+                className="h-7 w-7 text-slate-400"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={1.5}
@@ -111,16 +111,16 @@ const Resume = () => {
               </svg>
             </div>
 
-            <h2 className="text-xl font-semibold text-white">Resume Analysis Unavailable</h2>
+            <h2 className="text-xl font-semibold text-slate-900">Resume Analysis Unavailable</h2>
 
-            <p className="max-w-sm text-sm text-slate-400">
+            <p className="max-w-sm text-sm text-slate-600">
               No completed analysis is available for this resume yet. Try re-uploading or check back
               once processing finishes.
             </p>
 
             <Link
               to="/resume"
-              className="mt-2 inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-slate-900"
+              className="mt-2 inline-flex items-center justify-center rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-blue-700"
             >
               Upload a new resume
             </Link>

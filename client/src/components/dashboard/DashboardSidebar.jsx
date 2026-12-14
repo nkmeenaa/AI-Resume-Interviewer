@@ -1,16 +1,13 @@
-import { LayoutDashboard, FileText, BarChart3, History, User } from 'lucide-react'
-
+import { LayoutDashboard, FileText, History, User } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
 const DashboardSidebar = () => {
   return (
-    <aside className="w-64 min-h-[calc(100vh-64px)] border-r border-slate-800 bg-slate-900">
-      <div className="p-6 space-y-6">
+    <aside className="sticky top-16 hidden h-[calc(100vh-64px)] w-64 shrink-0 overflow-y-auto border-r border-slate-200/80 bg-white md:block">
+      <div className="space-y-2 p-5">
         <SidebarItem to="/dashboard" icon={<LayoutDashboard size={20} />} text="Dashboard" />
-
         <SidebarItem to="/resume" icon={<FileText size={20} />} text="Resume" />
         <SidebarItem to="/history" icon={<History size={20} />} text="History" />
-
         <SidebarItem to="/profile" icon={<User size={20} />} text="Profile" />
       </div>
     </aside>
@@ -22,13 +19,14 @@ const SidebarItem = ({ icon, text, to }) => {
     <NavLink
       to={to}
       className={({ isActive }) =>
-        `flex items-center gap-3 rounded-lg px-4 py-3 transition ${
-          isActive ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800'
+        `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
+          isActive
+            ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/20'
+            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
         }`
       }
     >
       {icon}
-
       <span>{text}</span>
     </NavLink>
   )

@@ -1,27 +1,3 @@
-const buildResumePrompt = (resumeText) => {
-  return `
-You are an experienced technical recruiter.
+const { buildResumeAnalysisPrompt } = require('../../services/ai/resumeAI')
 
-Analyze the following resume.
-
-Resume:
-
-${resumeText}
-
-Return ONLY valid JSON.
-
-Format:
-
-{
-  "resumeScore": number,
-  "atsScore": number,
-  "strengths": [],
-  "weaknesses": [],
-  "missingSkills": [],
-  "suggestions": [],
-  "professionalSummary": ""
-}
-`;
-};
-
-module.exports = buildResumePrompt;
+module.exports = buildResumeAnalysisPrompt

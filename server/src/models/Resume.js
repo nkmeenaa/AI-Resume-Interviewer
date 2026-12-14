@@ -1,10 +1,10 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose')
 
 const resumeSchema = new mongoose.Schema(
   {
     user: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+      ref: 'User',
       required: true,
     },
 
@@ -19,15 +19,20 @@ const resumeSchema = new mongoose.Schema(
 
     fileSize: Number,
 
+    jobDescription: {
+      type: String,
+      default: '',
+    },
+
     extractedText: {
       type: String,
-      default: "",
+      default: '',
     },
 
     status: {
       type: String,
-      enum: ["uploaded", "analyzing", "completed", "failed"],
-      default: "uploaded",
+      enum: ['uploaded', 'analyzing', 'completed', 'failed'],
+      default: 'uploaded',
     },
 
     analysis: {
@@ -39,6 +44,21 @@ const resumeSchema = new mongoose.Schema(
       atsScore: {
         type: Number,
         default: 0,
+      },
+
+      jdMatchScore: {
+        type: Number,
+        default: null,
+      },
+
+      summary: {
+        type: String,
+        default: '',
+      },
+
+      overallFeedback: {
+        type: String,
+        default: '',
       },
 
       strengths: [String],
@@ -59,8 +79,8 @@ const resumeSchema = new mongoose.Schema(
 
           priority: {
             type: String,
-            enum: ["High", "Medium", "Low"],
-            default: "Medium",
+            enum: ['High', 'Medium', 'Low'],
+            default: 'Medium',
           },
         },
       ],
@@ -70,7 +90,7 @@ const resumeSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-  },
-);
+  }
+)
 
-module.exports = mongoose.model("Resume", resumeSchema);
+module.exports = mongoose.model('Resume', resumeSchema)

@@ -1,13 +1,16 @@
-import api from "./api";
+import api from './api'
 
 export const getProfile = async () => {
-  const response = await api.get("/profile");
+  const response = await api.get('/profile')
+  return response.data
+}
 
-  return response.data;
-};
+export const updateProfile = async profileData => {
+  const response = await api.patch('/profile', profileData)
+  return response.data
+}
 
-export const updateProfile = async (profileData) => {
-  const response = await api.patch("/profile", profileData);
-
-  return response.data;
-};
+export const changePassword = async passwordData => {
+  const response = await api.patch('/profile/password', passwordData)
+  return response.data
+}

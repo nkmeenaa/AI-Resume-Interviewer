@@ -13,9 +13,7 @@ const ResumeLibrary = ({ refreshKey }) => {
   const fetchResumes = async () => {
     try {
       setLoading(true)
-
       const response = await getUserResumes()
-
       setResumes(response.data || [])
     } catch (error) {
       toast.error(error.response?.data?.message || 'Failed to load resumes.')
@@ -33,15 +31,14 @@ const ResumeLibrary = ({ refreshKey }) => {
   )
 
   if (loading) {
-    return <div className="mt-10 text-center text-slate-400">Loading resumes...</div>
+    return <div className="mt-10 text-center text-slate-500">Loading resumes...</div>
   }
 
   if (resumes.length === 0) {
     return (
-      <div className="mt-10 rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center">
-        <h2 className="text-xl font-semibold">No resumes uploaded yet</h2>
-
-        <p className="mt-2 text-slate-400">Upload your first resume above.</p>
+      <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xs">
+        <h2 className="text-xl font-semibold text-slate-900">No resumes uploaded yet</h2>
+        <p className="mt-2 text-slate-600">Upload your first resume above.</p>
       </div>
     )
   }
@@ -50,9 +47,8 @@ const ResumeLibrary = ({ refreshKey }) => {
     <div className="mt-10">
       {/* Heading */}
       <div className="mb-6">
-        <h2 className="text-3xl font-bold text-white">My Resume Library</h2>
-
-        <p className="mt-2 text-slate-400">Manage all your uploaded resumes.</p>
+        <h2 className="text-3xl font-bold text-slate-900">My Resume Library</h2>
+        <p className="mt-2 text-slate-600">Manage all your uploaded resumes.</p>
       </div>
 
       {/* Search Box */}
@@ -65,17 +61,16 @@ const ResumeLibrary = ({ refreshKey }) => {
             placeholder="Search resumes..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full rounded-2xl border border-slate-700 bg-slate-900 py-3 pl-12 pr-4 text-white outline-none focus:border-indigo-500"
+            className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-12 pr-4 text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
           />
         </div>
       </div>
 
       {/* Resume Cards */}
       {filteredResumes.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900 p-10 text-center">
-          <h2 className="text-xl font-semibold text-white">No matching resumes found</h2>
-
-          <p className="mt-2 text-slate-400">Try another search keyword.</p>
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+          <h2 className="text-xl font-semibold text-slate-900">No matching resumes found</h2>
+          <p className="mt-2 text-slate-600">Try another search keyword.</p>
         </div>
       ) : (
         <div className="grid gap-6">

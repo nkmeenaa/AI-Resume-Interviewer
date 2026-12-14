@@ -1,27 +1,54 @@
-const {
-  generateJSON,
-} = require("./geminiClient");
+const { generateJSON } = require('./geminiClient')
 
-const evaluateInterviewAI = async (questions) => {
+const buildEvaluationPrompt = (questions, context = {}) => {
+  const {
+    company = 'General',
+    role = 'Software Engineer',
+    difficulty = 'Medium',
+    experience = 'Fresher',
+    focus = 'Mixed',
+    jobDescription = '',
+  } = context
+
   const interviewText = questions
     .map(
       (question, index) => `
-Question ${index + 1}:
+Question ${index + 1} [${question.category || 'General'}${question.topic ? ` • ${question.topic}` : ''} • ${question.difficulty || difficulty}]:
 ${question.question}
 
 Candidate Answer:
-${question.answer}
-`,
+${question.answer || '(No answer provided)'}
+`
     )
-    .join("\n--------------------------\n");
+    .join('\n--------------------------\n')
 
-  const prompt = `
-You are a Senior Technical Interviewer.
+  const jdContext = String(jobDescription || '').trim()
+    ? `\nTarget Job Description:\n"""\n${String(jobDescription).trim()}\n"""\n`
+    : ''
 
-Evaluate the ENTIRE interview.
+  return `
+You are a Bar-Raiser Senior Technical Interviewer evaluating a completed mock interview.
 
-Return ONLY valid JSON.
+Interview Context:
+- Target Company: ${company}
+- Target Role: ${role}
+- Experience Level: ${experience}
+- Difficulty: ${difficulty}
+- Focus: ${focus}
+${jdContext}
+Strict Evaluation Rubric:
+- Grade answers honestly and objectively—do NOT inflate scores for vague, one-line, evasive, or irrelevant answers ("idk", "yes", "not sure", etc. should score 0–2/10).
+- Reward specificity, technical accuracy, trade-offs, edge cases, concrete examples, and clear structure (e.g., STAR for behavioral).
+- Calibrate expectations to "${experience}" experience and "${difficulty}" difficulty.
+- For EVERY question, provide:
+  1. "score" (0–10 integer/decimal)
+  2. "feedback" (1–2 sentences explaining why it earned that score, referencing specifics from the candidate's answer)
+  3. "improvement" (1 concrete sentence on what was missing or how to make the answer stronger)
+  4. "idealAnswer" (a concise 2–3 sentence model answer showing what a strong candidate would cover)
 
+Output Requirements (STRICT):
+- Return ONLY valid JSON (no markdown, no \`\`\` code fences).
+- Follow this exact schema:
 {
   "overallScore": 0,
   "summary": "",
@@ -29,44 +56,40 @@ Return ONLY valid JSON.
   "technicalKnowledge": 0,
   "problemSolving": 0,
   "confidence": 0,
-  "strengths": [],
-  "weaknesses": [],
-  "recommendations": [],
-  "hiringDecision": "",
+  "strengths": ["string"],
+  "weaknesses": ["string"],
+  "recommendations": ["string"],
+  "studyTopics": ["string"],
+  "hiringDecision": "Recommended",
   "questions": [
     {
       "score": 0,
-      "feedback": ""
+      "feedback": "string",
+      "improvement": "string",
+      "idealAnswer": "string"
     }
   ]
 }
 
-Rules:
+Field Constraints:
+1. "overallScore": integer 0–100 (should align with the average of per-question scores).
+2. "communication", "technicalKnowledge", "problemSolving", "confidence": numbers 0–10.
+3. "strengths": 4–5 concise points grounded in actual answers.
+4. "weaknesses": 4–5 concise gaps grounded in actual answers.
+5. "recommendations": 4–5 concrete, actionable next steps to improve before the real interview.
+6. "studyTopics": 4–6 specific technical/behavioral topics to review based on weak spots.
+7. "hiringDecision": strictly one of "Strong Hire", "Recommended", "Borderline", "Not Recommended".
+8. "questions": array with EXACTLY ${questions.length} items in the exact same order as the questions below.
 
-1. overallScore must be between 0 and 100.
-
-2. communication, technicalKnowledge,
-problemSolving and confidence should be between 0 and 10.
-
-3. strengths = exactly 5 points.
-
-4. weaknesses = exactly 5 points.
-
-5. recommendations = exactly 5 points.
-
-6. Return ONE object inside "questions"
-for every interview question.
-
-7. score should be between 0 and 10.
-
-8. feedback should be maximum 2 sentences.
-
-Interview:
-
+Interview Transcript:
 ${interviewText}
-`;
+`.trim()
+}
 
-  return await generateJSON(prompt);
-};
+const evaluateInterviewAI = async (questions, context = {}) => {
+  const prompt = buildEvaluationPrompt(questions, context)
+  return await generateJSON(prompt)
+}
 
-module.exports = evaluateInterviewAI;
+module.exports = evaluateInterviewAI
+module.exports.buildEvaluationPrompt = buildEvaluationPrompt

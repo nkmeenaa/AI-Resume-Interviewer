@@ -1,10 +1,5 @@
-import Dashboard from "../pages/Dashboard";
+import { Navigate } from 'react-router-dom'
 
-<Route
-  path="/dashboard"
-  element={
-    <ProtectedRoute>
-      <Dashboard />
-    </ProtectedRoute>
-  }
-/>;
+export default function AppRoutesFallback() {
+  return <Navigate to="/" replace />
+}

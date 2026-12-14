@@ -1,42 +1,36 @@
-const AppError = require("../../errors/AppError");
-const userRepository = require("../../repositories/userRepository");
+const AppError = require('../../errors/AppError')
+const userRepository = require('../../repositories/userRepository')
 
-const updateProfile = async (
-  userId,
-  profileData,
-) => {
-  const { name, email } = profileData;
+const updateProfile = async (userId, profileData) => {
+  const { firstName, lastName, email } = profileData
 
-  const existingUser =
-    await userRepository.findExistingUserByEmail(
-      email,
-      userId,
-    );
+  const existingUser = await userRepository.findExistingUserByEmail(email, userId)
 
   if (existingUser) {
-    throw new AppError(
-      "Email is already in use.",
-      409,
-    );
+    throw new AppError('Email is already in use.', 409)
   }
 
-  const updatedUser =
-    await userRepository.updateUserById(
-      userId,
-      {
-        name,
-        email,
-      },
-    );
+  const updateFields = { email }
+  if (firstName) updateFields.firstName = firstName
+  if (lastName) updateFields.lastName = lastName
+
+  const updatedUser = await userRepository.updateUserById(userId, updateFields)
 
   if (!updatedUser) {
-    throw new AppError(
-      "User not found.",
-      404,
-    );
+    throw new AppError('User not found.', 404)
   }
 
-  return updatedUser;
-};
+  const fullName = [updatedUser.firstName, updatedUser.lastName].filter(Boolean).join(' ').trim()
 
-module.exports = updateProfile;
+  return {
+    _id: updatedUser._id,
+    firstName: updatedUser.firstName || '',
+    lastName: updatedUser.lastName || '',
+    username: updatedUser.username || '',
+    name: fullName || updatedUser.username || '',
+    email: updatedUser.email,
+    createdAt: updatedUser.createdAt,
+  }
+}
+
+module.exports = updateProfile

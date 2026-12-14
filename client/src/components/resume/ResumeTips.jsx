@@ -4,50 +4,56 @@ const ResumeTips = ({ analysis }) => {
   const getPriorityColor = priority => {
     switch (priority) {
       case 'High':
-        return 'bg-red-500 text-white'
+        return 'bg-rose-100 text-rose-700 border border-rose-200'
       case 'Medium':
-        return 'bg-yellow-400 text-black'
+        return 'bg-amber-100 text-amber-800 border border-amber-200'
       default:
-        return 'bg-emerald-500 text-white'
+        return 'bg-emerald-100 text-emerald-700 border border-emerald-200'
     }
   }
 
   return (
-    <div className="rounded-[2rem] border border-slate-800 bg-slate-950/90 p-8 shadow-xl">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
+    <div className="rounded-[2rem] border border-slate-200/90 bg-white p-8 shadow-xs">
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs uppercase tracking-[0.24em] text-indigo-300 font-semibold">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">
             Resume Review
           </p>
-          <h2 className="text-3xl font-bold text-white">AI Suggestions</h2>
+          <h2 className="text-3xl font-bold text-slate-900">AI Suggestions</h2>
         </div>
 
-        <div className="inline-flex items-center gap-3 rounded-full bg-slate-800/80 px-4 py-2 text-sm text-slate-300 border border-slate-700">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-300 font-semibold">
+        <div className="inline-flex items-center gap-3 rounded-full border border-slate-200 bg-[#f8fafc] px-4 py-2 text-sm text-slate-700">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 font-semibold text-blue-700">
             {suggestions.length}
           </span>
           <span>{suggestions.length === 1 ? 'Suggestion' : 'Suggestions'}</span>
         </div>
       </div>
 
-      <div className="space-y-4 max-h-[700px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-slate-700">
+      <div className="max-h-[700px] space-y-4 overflow-y-auto pr-2">
         {suggestions.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-700 bg-slate-900/80 p-8 text-center text-slate-400">
+          <div className="rounded-3xl border border-dashed border-slate-300 bg-[#f8fafc] p-8 text-center text-slate-500">
             No suggestions available yet. Upload your resume to get instant feedback.
           </div>
         ) : (
           suggestions.map((item, index) => (
             <div
               key={index}
-              className="group relative flex gap-4 items-start rounded-[1.8rem] border border-slate-800 bg-slate-900/95 p-5 shadow-lg transition-transform duration-200 hover:-translate-y-1"
+              className="group relative flex items-start gap-4 rounded-[1.8rem] border border-slate-200 bg-[#f8fafc] p-5 transition-transform duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-sm"
             >
               <div
-                className={`shrink-0 h-12 w-1.5 rounded-full ${item.priority === 'High' ? 'bg-red-400' : item.priority === 'Medium' ? 'bg-yellow-400' : 'bg-emerald-400'}`}
+                className={`h-12 w-1.5 shrink-0 rounded-full ${
+                  item.priority === 'High'
+                    ? 'bg-rose-500'
+                    : item.priority === 'Medium'
+                      ? 'bg-amber-400'
+                      : 'bg-emerald-500'
+                }`}
               />
 
               <div className="flex-1">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <h3 className="text-lg font-semibold text-white">{item.title}</h3>
+                  <h3 className="text-lg font-semibold text-slate-900">{item.title}</h3>
 
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-semibold ${getPriorityColor(item.priority)}`}
@@ -56,7 +62,7 @@ const ResumeTips = ({ analysis }) => {
                   </span>
                 </div>
 
-                <p className="mt-3 text-slate-300 leading-7 whitespace-pre-wrap">
+                <p className="mt-3 whitespace-pre-wrap leading-7 text-slate-600">
                   {item.description}
                 </p>
 
@@ -65,7 +71,7 @@ const ResumeTips = ({ analysis }) => {
                     {item.suggestions.map((s, i) => (
                       <span
                         key={i}
-                        className="rounded-full bg-slate-800/70 px-3 py-1 text-sm text-slate-200"
+                        className="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm text-slate-700"
                       >
                         {s}
                       </span>

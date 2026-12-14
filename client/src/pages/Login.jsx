@@ -1,27 +1,30 @@
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom'
 
-import AuthLayout from "../components/layout/AuthLayout";
-import AuthCard from "../components/auth/AuthCard";
-import LoginForm from "../components/auth/LoginForm";
+import AuthLayout from '../components/layout/AuthLayout'
+import AuthCard from '../components/auth/AuthCard'
+import LoginForm from '../components/auth/LoginForm'
 
 const Login = () => {
   return (
-    <AuthLayout>
+    <AuthLayout maxWidth="max-w-md">
       <AuthCard
-        title="Welcome Back"
-        subtitle="Login to continue your AI Interview journey."
+        title="Welcome back"
+        subtitle="Sign in to access your resumes, mock interviews, and analytics."
       >
         <LoginForm />
 
-        <p className="text-center text-slate-400 mt-6">
-          Don't have an account?{" "}
-          <Link to="/register" className="text-indigo-500 hover:underline">
-            Register
+        <p className="mt-6 text-center text-sm text-slate-600">
+          Don&apos;t have an account?{' '}
+          <Link
+            to="/register"
+            className="font-semibold text-blue-600 transition hover:text-blue-700 hover:underline"
+          >
+            Create an account
           </Link>
         </p>
       </AuthCard>
     </AuthLayout>
-  );
-};
+  )
+}
 
-export default Login;
+export default Login
