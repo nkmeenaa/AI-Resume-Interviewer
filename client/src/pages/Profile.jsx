@@ -46,7 +46,7 @@ const Profile = () => {
 
   const handleOpenEditModal = () => {
     setFormData({
-      name: profile.user.name || '',
+      name: profile.user.firstName || profile.user.name || '',
       email: profile.user.email || '',
     })
 
@@ -124,7 +124,10 @@ const Profile = () => {
     : 'Not available'
 
   const userInitial =
-    user.name?.charAt(0).toUpperCase() || user.email?.charAt(0).toUpperCase() || 'U'
+    user.firstName?.charAt(0).toUpperCase() ||
+    user.name?.charAt(0).toUpperCase() ||
+    user.email?.charAt(0).toUpperCase() ||
+    'U'
 
   return (
     <DashboardLayout>
@@ -156,7 +159,7 @@ const Profile = () => {
               </p>
 
               <h2 className="mt-3 text-3xl font-bold text-slate-900">
-                {user.username || user.name || 'AI Interview Candidate'}
+                {user.username || user.firstName || user.name || 'AI Interview Candidate'}
               </h2>
 
               <div className="mt-6 flex flex-col gap-4 text-slate-600 sm:flex-row sm:flex-wrap sm:gap-8">
