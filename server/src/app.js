@@ -13,18 +13,40 @@ const errorMiddleware = require('./middlewares/errorMiddleware')
 
 const app = express()
 
-app.use(cors())
+app.set('trust proxy', 1)
+
+const allowedOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map(origin => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean)
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+        return callback(null, true)
+      }
+
+      if (allowedOrigins.some(o => o.endsWith('.vercel.app')) && origin.endsWith('.vercel.app')) {
+        return callback(null, true)
+      }
+
+      return callback(new Error('Not allowed by CORS'))
+    },
+    credentials: true,
+  })
+)
 
 app.use(helmet())
 
-app.use(morgan('dev'))
+app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'))
 
 app.use(express.json())
 
 app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
-    message: 'AI Interview Platform API is running 🚀',
+    message: 'PrepVeda API is running',
   })
 })
 
