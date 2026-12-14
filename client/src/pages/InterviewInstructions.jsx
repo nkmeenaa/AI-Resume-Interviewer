@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Clock, FileText, Brain, ShieldCheck, ArrowRight } from 'lucide-react'
+import { Clock, FileText, Brain, ShieldCheck, ArrowRight, Loader2 } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 import DashboardLayout from '../components/layout/DashboardLayout'
@@ -8,30 +8,39 @@ import { getInterview, startInterview } from '../services/interviewService'
 
 const InterviewInstructions = () => {
   const { interviewId } = useParams()
-
   const navigate = useNavigate()
 
   const [loading, setLoading] = useState(true)
+  const [starting, setStarting] = useState(false)
   const [interview, setInterview] = useState(null)
 
   const handleStart = async () => {
-    try {
-      const response = await startInterview(interviewId)
+    if (starting) return
 
+    try {
+      setStarting(true)
+      await startInterview(interviewId)
       navigate(`/interview/${interviewId}`)
     } catch (error) {
       console.error('Start Interview Error:', error)
-      console.error(error.response)
-
       toast.error(error.response?.data?.message || 'Failed to start interview.')
+    } finally {
+      setStarting(false)
     }
   }
+
   useEffect(() => {
     const fetchInterview = async () => {
       try {
         const response = await getInterview(interviewId)
+        const data = response.data
 
-        setInterview(response.data)
+        if (data?.status === 'completed') {
+          navigate(`/report/${interviewId}`, { replace: true })
+          return
+        }
+
+        setInterview(data)
       } catch (error) {
         toast.error(error.response?.data?.message || 'Failed to load interview.')
       } finally {
@@ -40,13 +49,29 @@ const InterviewInstructions = () => {
     }
 
     fetchInterview()
-  }, [interviewId])
+  }, [interviewId, navigate])
 
   if (loading) {
     return (
       <DashboardLayout>
-        <div className="min-h-[70vh] flex items-center justify-center">
-          <h1 className="text-2xl font-semibold">Preparing Interview...</h1>
+        <div className="flex min-h-[70vh] items-center justify-center">
+          <h1 className="text-2xl font-semibold text-slate-600">Preparing Interview...</h1>
+        </div>
+      </DashboardLayout>
+    )
+  }
+
+  if (!interview) {
+    return (
+      <DashboardLayout>
+        <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4 text-center">
+          <h1 className="text-2xl font-semibold text-rose-600">Interview not found.</h1>
+          <button
+            onClick={() => navigate('/resume')}
+            className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          >
+            Back to Resumes
+          </button>
         </div>
       </DashboardLayout>
     )
@@ -54,15 +79,14 @@ const InterviewInstructions = () => {
 
   return (
     <DashboardLayout>
-      <div className="max-w-5xl mx-auto">
-        <div className="rounded-3xl bg-slate-900 border border-slate-800 p-10">
-          <h1 className="text-4xl font-bold">AI Mock Interview</h1>
-
-          <p className="mt-4 text-slate-400">
+      <div className="mx-auto max-w-5xl">
+        <div className="rounded-3xl border border-slate-200/90 bg-white p-8 shadow-xs sm:p-10">
+          <h1 className="text-4xl font-bold text-slate-900">AI Mock Interview</h1>
+          <p className="mt-4 text-slate-600">
             Read the instructions carefully before starting your interview.
           </p>
 
-          <div className="grid md:grid-cols-2 gap-8 mt-10">
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
             <div className="space-y-6">
               <Instruction
                 icon={<Brain size={22} />}
@@ -79,7 +103,7 @@ const InterviewInstructions = () => {
               <Instruction
                 icon={<FileText size={22} />}
                 title="Questions"
-                description={`${interview.questions.length} Questions`}
+                description={`${interview.questions?.length || 0} Questions`}
               />
 
               <Instruction
@@ -89,29 +113,34 @@ const InterviewInstructions = () => {
               />
             </div>
 
-            <div className="rounded-2xl bg-slate-950 border border-slate-800 p-8">
-              <h2 className="text-2xl font-semibold">Interview Rules</h2>
+            <div className="rounded-2xl border border-slate-200 bg-[#f8fafc] p-8">
+              <h2 className="text-2xl font-semibold text-slate-900">Interview Rules</h2>
 
-              <ul className="space-y-4 mt-6 text-slate-300">
+              <ul className="mt-6 space-y-4 text-slate-600">
                 <li>✔ Read every question carefully.</li>
-
                 <li>✔ Answer honestly.</li>
-
-                <li>✔ Don't refresh the page.</li>
-
+                <li>✔ Don&apos;t refresh the page.</li>
                 <li>✔ Complete all questions.</li>
-
                 <li>✔ Timer starts after clicking Start.</li>
-
                 <li>✔ AI evaluates every answer.</li>
               </ul>
 
               <button
                 onClick={handleStart}
-                className="mt-10 w-full rounded-xl bg-indigo-600 py-4 font-semibold text-white flex items-center justify-center gap-3 hover:bg-indigo-700 transition"
+                disabled={starting}
+                className="mt-10 flex w-full items-center justify-center gap-3 rounded-xl bg-blue-600 py-4 font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-60"
               >
-                Start Interview
-                <ArrowRight size={20} />
+                {starting ? (
+                  <>
+                    <Loader2 size={20} className="animate-spin" />
+                    Starting Interview...
+                  </>
+                ) : (
+                  <>
+                    Start Interview
+                    <ArrowRight size={20} />
+                  </>
+                )}
               </button>
             </div>
           </div>
@@ -123,13 +152,12 @@ const InterviewInstructions = () => {
 
 const Instruction = ({ icon, title, description }) => {
   return (
-    <div className="flex gap-5 rounded-2xl border border-slate-800 bg-slate-950 p-6">
-      <div className="text-indigo-400">{icon}</div>
+    <div className="flex gap-5 rounded-2xl border border-slate-200 bg-[#f8fafc] p-6">
+      <div className="text-blue-600">{icon}</div>
 
       <div>
-        <h3 className="font-semibold text-lg">{title}</h3>
-
-        <p className="mt-1 text-slate-400">{description}</p>
+        <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+        <p className="mt-1 text-slate-600">{description}</p>
       </div>
     </div>
   )

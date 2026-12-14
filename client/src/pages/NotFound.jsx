@@ -1,24 +1,25 @@
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom'
+import useAuth from '../hooks/useAuth'
 
 const NotFound = () => {
-  return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-      <div className="text-center text-white">
-        <h1 className="text-7xl font-bold">404</h1>
+  const { token } = useAuth()
 
-        <p className="mt-4 text-slate-400">
-          The page you're looking for doesn't exist.
-        </p>
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] px-6">
+      <div className="text-center text-slate-900">
+        <h1 className="text-7xl font-bold tracking-tight text-blue-600">404</h1>
+
+        <p className="mt-4 text-slate-600">The page you&apos;re looking for doesn&apos;t exist.</p>
 
         <Link
-          to="/dashboard"
-          className="inline-block mt-8 px-6 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-700"
+          to={token ? '/dashboard' : '/'}
+          className="mt-8 inline-block rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
         >
-          Back to Dashboard
+          {token ? 'Back to Dashboard' : 'Back to Home'}
         </Link>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default NotFound;
+export default NotFound

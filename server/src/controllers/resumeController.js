@@ -3,7 +3,10 @@ const asyncHandler = require('../utils/asyncHandler')
 const resumeService = require('../services/resume/resumeService')
 
 const uploadResume = asyncHandler(async (req, res) => {
-  const resume = await resumeService.uploadResume(req.user._id, req.file)
+  const jobDescription =
+    typeof req.body?.jobDescription === 'string' ? req.body.jobDescription : ''
+
+  const resume = await resumeService.uploadResume(req.user._id, req.file, jobDescription)
 
   res.status(201).json({
     success: true,

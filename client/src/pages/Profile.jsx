@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import toast from "react-hot-toast";
+import { useEffect, useState } from 'react'
+import toast from 'react-hot-toast'
 import {
   User,
   Mail,
@@ -12,212 +12,178 @@ import {
   Pencil,
   X,
   Loader2,
-} from "lucide-react";
+} from 'lucide-react'
 
-import DashboardLayout from "../components/layout/DashboardLayout";
-import {
-  getProfile,
-  updateProfile,
-} from "../services/profileService";
+import DashboardLayout from '../components/layout/DashboardLayout'
+import { getProfile, updateProfile } from '../services/profileService'
 
 const Profile = () => {
-  const [profile, setProfile] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [profile, setProfile] = useState(null)
+  const [loading, setLoading] = useState(true)
 
-  const [showEditModal, setShowEditModal] = useState(false);
-  const [updating, setUpdating] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false)
+  const [updating, setUpdating] = useState(false)
 
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-  });
+    name: '',
+    email: '',
+  })
 
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const response = await getProfile();
-
-        setProfile(response.data);
+        const response = await getProfile()
+        setProfile(response.data)
       } catch (error) {
-        toast.error(
-          error.response?.data?.message || "Failed to load profile.",
-        );
+        toast.error(error.response?.data?.message || 'Failed to load profile.')
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
-    };
+    }
 
-    fetchProfile();
-  }, []);
+    fetchProfile()
+  }, [])
 
   const handleOpenEditModal = () => {
     setFormData({
-      name: profile.user.name || "",
-      email: profile.user.email || "",
-    });
+      name: profile.user.name || '',
+      email: profile.user.email || '',
+    })
 
-    setShowEditModal(true);
-  };
+    setShowEditModal(true)
+  }
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
+  const handleChange = event => {
+    const { name, value } = event.target
 
-    setFormData((previous) => ({
+    setFormData(previous => ({
       ...previous,
       [name]: value,
-    }));
-  };
+    }))
+  }
 
-  const handleUpdateProfile = async (event) => {
-    event.preventDefault();
+  const handleUpdateProfile = async event => {
+    event.preventDefault()
 
     if (!formData.name.trim()) {
-      toast.error("Name is required.");
-      return;
+      toast.error('Name is required.')
+      return
     }
 
     if (!formData.email.trim()) {
-      toast.error("Email is required.");
-      return;
+      toast.error('Email is required.')
+      return
     }
 
     try {
-      setUpdating(true);
+      setUpdating(true)
+      const response = await updateProfile(formData)
 
-      const response = await updateProfile(formData);
-
-      setProfile((previous) => ({
+      setProfile(previous => ({
         ...previous,
         user: response.data,
-      }));
+      }))
 
-      toast.success("Profile updated successfully!");
-
-      setShowEditModal(false);
+      toast.success('Profile updated successfully!')
+      setShowEditModal(false)
     } catch (error) {
-      toast.error(
-        error.response?.data?.message || "Failed to update profile.",
-      );
+      toast.error(error.response?.data?.message || 'Failed to update profile.')
     } finally {
-      setUpdating(false);
+      setUpdating(false)
     }
-  };
+  }
 
   if (loading) {
     return (
       <DashboardLayout>
-        <div className="min-h-[70vh] flex items-center justify-center">
-          <Loader2
-            size={36}
-            className="animate-spin text-indigo-400"
-          />
+        <div className="flex min-h-[70vh] items-center justify-center">
+          <Loader2 size={36} className="animate-spin text-blue-600" />
         </div>
       </DashboardLayout>
-    );
+    )
   }
 
   if (!profile) {
     return (
       <DashboardLayout>
-        <div className="min-h-[70vh] flex items-center justify-center">
-          <h1 className="text-2xl font-semibold text-red-400">
-            Failed to load profile.
-          </h1>
+        <div className="flex min-h-[70vh] items-center justify-center">
+          <h1 className="text-2xl font-semibold text-rose-600">Failed to load profile.</h1>
         </div>
       </DashboardLayout>
-    );
+    )
   }
 
-  const { user, stats } = profile;
+  const { user, stats } = profile
 
   const joinedDate = user.createdAt
-    ? new Date(user.createdAt).toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
+    ? new Date(user.createdAt).toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
       })
-    : "Not available";
+    : 'Not available'
 
   const userInitial =
-    user.name?.charAt(0).toUpperCase() ||
-    user.email?.charAt(0).toUpperCase() ||
-    "U";
+    user.name?.charAt(0).toUpperCase() || user.email?.charAt(0).toUpperCase() || 'U'
 
   return (
     <DashboardLayout>
       <div className="space-y-10">
         <section className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-4xl font-bold text-white">
-              Profile
-            </h1>
-
-            <p className="mt-2 text-slate-400">
-              View and manage your account information.
-            </p>
+            <h1 className="text-4xl font-bold text-slate-900">Profile</h1>
+            <p className="mt-2 text-slate-600">View and manage your account information.</p>
           </div>
 
           <button
             onClick={handleOpenEditModal}
-            className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white transition hover:bg-indigo-700"
+            className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-700"
           >
             <Pencil size={18} />
-
             Edit Profile
           </button>
         </section>
 
-        <section className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+        <section className="rounded-3xl border border-slate-200/90 bg-white p-8 shadow-xs">
           <div className="flex flex-col gap-8 md:flex-row md:items-center">
-            <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full bg-indigo-500/10 text-5xl font-bold text-indigo-400 ring-4 ring-indigo-500/20">
+            <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full bg-blue-50 text-5xl font-bold text-blue-600 ring-4 ring-blue-100">
               {userInitial}
             </div>
 
             <div className="flex-1">
-              <p className="text-sm uppercase tracking-[0.25em] text-indigo-400">
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600">
                 Account Information
               </p>
 
-              <h2 className="mt-3 text-3xl font-bold text-white">
-                {user.name || "AI Interview Candidate"}
+              <h2 className="mt-3 text-3xl font-bold text-slate-900">
+                {user.username || user.name || 'AI Interview Candidate'}
               </h2>
 
-              <div className="mt-6 flex flex-col gap-4 text-slate-400 sm:flex-row sm:flex-wrap sm:gap-8">
+              <div className="mt-6 flex flex-col gap-4 text-slate-600 sm:flex-row sm:flex-wrap sm:gap-8">
                 <div className="flex items-center gap-3">
-                  <Mail size={20} className="text-indigo-400" />
-
+                  <Mail size={20} className="text-blue-600" />
                   <span>{user.email}</span>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <CalendarDays
-                    size={20}
-                    className="text-indigo-400"
-                  />
-
+                  <CalendarDays size={20} className="text-blue-600" />
                   <span>Joined {joinedDate}</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-5 py-3">
-              <div className="flex items-center gap-2 text-emerald-400">
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3">
+              <div className="flex items-center gap-2 text-emerald-700">
                 <CheckCircle2 size={20} />
-
-                <span className="font-semibold">
-                  Active Account
-                </span>
+                <span className="font-semibold">Active Account</span>
               </div>
             </div>
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-white">
-            Performance Overview
-          </h2>
-
-          <p className="mt-2 text-slate-400">
+          <h2 className="text-2xl font-bold text-slate-900">Performance Overview</h2>
+          <p className="mt-2 text-slate-600">
             Your complete activity across the AI Interview Platform.
           </p>
 
@@ -256,41 +222,31 @@ const Profile = () => {
       </div>
 
       {showEditModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-3xl border border-slate-800 bg-slate-900 p-8 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-8 shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-bold text-white">
-                  Edit Profile
-                </h2>
-
-                <p className="mt-2 text-sm text-slate-400">
-                  Update your account information.
-                </p>
+                <h2 className="text-2xl font-bold text-slate-900">Edit Profile</h2>
+                <p className="mt-2 text-sm text-slate-600">Update your account information.</p>
               </div>
 
               <button
                 onClick={() => setShowEditModal(false)}
                 disabled={updating}
-                className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
               >
                 <X size={22} />
               </button>
             </div>
 
-            <form
-              onSubmit={handleUpdateProfile}
-              className="mt-8 space-y-6"
-            >
+            <form onSubmit={handleUpdateProfile} className="mt-8 space-y-6">
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-300">
-                  Name
-                </label>
+                <label className="mb-2 block text-sm font-medium text-slate-700">Name</label>
 
                 <div className="relative">
                   <User
                     size={19}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
                   />
 
                   <input
@@ -299,20 +255,20 @@ const Profile = () => {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Enter your name"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 py-3 pl-12 pr-4 text-white outline-none transition focus:border-indigo-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-12 pr-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-300">
+                <label className="mb-2 block text-sm font-medium text-slate-700">
                   Email Address
                 </label>
 
                 <div className="relative">
                   <Mail
                     size={19}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
                   />
 
                   <input
@@ -321,7 +277,7 @@ const Profile = () => {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="Enter your email"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 py-3 pl-12 pr-4 text-white outline-none transition focus:border-indigo-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-12 pr-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                   />
                 </div>
               </div>
@@ -331,7 +287,7 @@ const Profile = () => {
                   type="button"
                   onClick={() => setShowEditModal(false)}
                   disabled={updating}
-                  className="flex-1 rounded-xl border border-slate-700 px-5 py-3 font-semibold text-slate-300 transition hover:bg-slate-800"
+                  className="flex-1 rounded-xl border border-slate-200 px-5 py-3 font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
                   Cancel
                 </button>
@@ -339,19 +295,15 @@ const Profile = () => {
                 <button
                   type="submit"
                   disabled={updating}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {updating ? (
                     <>
-                      <Loader2
-                        size={18}
-                        className="animate-spin"
-                      />
-
+                      <Loader2 size={18} className="animate-spin" />
                       Updating...
                     </>
                   ) : (
-                    "Save Changes"
+                    'Save Changes'
                   )}
                 </button>
               </div>
@@ -360,25 +312,20 @@ const Profile = () => {
         </div>
       )}
     </DashboardLayout>
-  );
-};
+  )
+}
 
 const ProfileStatCard = ({ title, value, icon }) => {
   return (
-    <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
+    <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs">
       <div className="flex items-center justify-between">
-        <p className="text-slate-400">{title}</p>
-
-        <div className="rounded-xl bg-indigo-500/10 p-3 text-indigo-400">
-          {icon}
-        </div>
+        <p className="text-slate-600">{title}</p>
+        <div className="rounded-xl bg-blue-50 p-3 text-blue-600">{icon}</div>
       </div>
 
-      <h3 className="mt-5 text-3xl font-bold text-white">
-        {value}
-      </h3>
+      <h3 className="mt-5 text-3xl font-bold text-slate-900">{value}</h3>
     </div>
-  );
-};
+  )
+}
 
-export default Profile;
+export default Profile

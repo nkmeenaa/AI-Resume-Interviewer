@@ -8,6 +8,14 @@ const startInterview = async (userId, interviewId) => {
     throw new AppError('Interview not found.', 404)
   }
 
+  if (interview.status === 'completed') {
+    return interview
+  }
+
+  if (interview.status === 'evaluating') {
+    throw new AppError('Interview evaluation is currently in progress.', 409)
+  }
+
   if (!interview.startedAt) {
     interview.startedAt = new Date()
   }

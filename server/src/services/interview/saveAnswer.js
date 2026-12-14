@@ -1,61 +1,38 @@
-const AppError = require("../../errors/AppError");
-const interviewRepository = require("../../repositories/interviewRepository");
+const AppError = require('../../errors/AppError')
+const interviewRepository = require('../../repositories/interviewRepository')
 
-const saveAnswer = async (
-  userId,
-  interviewId,
-  questionIndex,
-  answer,
-) => {
-  const interview =
-    await interviewRepository.getOwnedInterview(
-      userId,
-      interviewId,
-    );
+const saveAnswer = async (userId, interviewId, questionIndex, answer) => {
+  const interview = await interviewRepository.getOwnedInterview(userId, interviewId)
 
   if (!interview) {
-    throw new AppError(
-      "Interview not found.",
-      404,
-    );
+    throw new AppError('Interview not found.', 404)
   }
 
-  if (interview.status === "evaluating") {
-    throw new AppError(
-      "Interview evaluation is already in progress.",
-      409,
-    );
+  if (interview.status === 'evaluating') {
+    throw new AppError('Interview evaluation is already in progress.', 409)
   }
 
-  if (interview.status === "completed") {
-    throw new AppError(
-      "Completed interview answers cannot be changed.",
-      409,
-    );
+  if (interview.status === 'completed') {
+    throw new AppError('Completed interview answers cannot be changed.', 409)
   }
 
   if (!interview.questions[questionIndex]) {
-    throw new AppError(
-      "Invalid question.",
-      400,
-    );
+    throw new AppError('Invalid question.', 400)
   }
 
-  interview.questions[questionIndex].answer =
-    answer;
+  interview.questions[questionIndex].answer = answer
 
-  if (
-    interview.status === "pending" ||
-    interview.status === "failed"
-  ) {
-    interview.status = "started";
+  if (!interview.startedAt) {
+    interview.startedAt = new Date()
   }
 
-  await interviewRepository.saveInterview(
-    interview,
-  );
+  if (interview.status === 'pending' || interview.status === 'failed') {
+    interview.status = 'started'
+  }
 
-  return interview;
-};
+  await interviewRepository.saveInterview(interview)
 
-module.exports = saveAnswer;
+  return interview
+}
+
+module.exports = saveAnswer

@@ -1,0 +1,29 @@
+# Environment files
+.env
+.env.*
+*.env
+
+# Credentials and private keys
+**/credentials.json
+**/*service-account*.json
+**/secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# Local credential stores
+.aws/
+.ssh/
+.kube/
+.config/gcloud/
+.docker/config.json
+
+# User-uploaded files
+/server/uploads/

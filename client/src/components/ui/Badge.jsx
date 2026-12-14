@@ -1,19 +1,11 @@
-const Badge = ({ children }) => {
+const Badge = ({ children, className = '' }) => {
   return (
     <span
-      className="
-      inline-block
-      px-4
-      py-2
-      rounded-full
-      bg-indigo-500/20
-      text-indigo-300
-      text-sm
-      "
+      className={`inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-semibold tracking-wide text-blue-700 sm:text-sm ${className}`}
     >
       {children}
     </span>
-  );
-};
+  )
+}
 
-export default Badge;
+export default Badge

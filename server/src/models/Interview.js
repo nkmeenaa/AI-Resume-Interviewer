@@ -51,6 +51,21 @@ const interviewSchema = new mongoose.Schema(
           required: true,
         },
 
+        category: {
+          type: String,
+          default: 'Technical',
+        },
+
+        topic: {
+          type: String,
+          default: '',
+        },
+
+        difficulty: {
+          type: String,
+          default: 'Medium',
+        },
+
         answer: {
           type: String,
           default: '',
@@ -62,6 +77,16 @@ const interviewSchema = new mongoose.Schema(
         },
 
         feedback: {
+          type: String,
+          default: '',
+        },
+
+        improvement: {
+          type: String,
+          default: '',
+        },
+
+        idealAnswer: {
           type: String,
           default: '',
         },
@@ -128,6 +153,11 @@ const interviewSchema = new mongoose.Schema(
       },
 
       recommendations: {
+        type: [String],
+        default: [],
+      },
+
+      studyTopics: {
         type: [String],
         default: [],
       },

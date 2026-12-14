@@ -3,9 +3,7 @@ const express = require('express')
 const router = express.Router()
 
 const { protect } = require('../middlewares/authMiddleware')
-
 const { validateObjectId, validateAnswer } = require('../middlewares/validationMiddleware')
-
 const interviewController = require('../controllers/interviewController')
 
 router.post(
@@ -38,11 +36,19 @@ router.get(
   validateObjectId('interviewId'),
   interviewController.getInterview
 )
+
 router.delete(
   '/:interviewId',
   protect,
   validateObjectId('interviewId'),
   interviewController.deleteInterview
 )
-router.patch('/start/:interviewId', protect, interviewController.startInterviewController)
+
+router.patch(
+  '/start/:interviewId',
+  protect,
+  validateObjectId('interviewId'),
+  interviewController.startInterviewController
+)
+
 module.exports = router
