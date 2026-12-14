@@ -2,6 +2,7 @@
 .env
 .env.*
 *.env
+**/.env
 
 # Credentials and private keys
 **/credentials.json
@@ -27,3 +28,4 @@ id_ed25519.*
 
 # User-uploaded files
 /server/uploads/
+README.md
