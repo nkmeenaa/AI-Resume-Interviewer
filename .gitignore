@@ -1,7 +1,36 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+.vercel/
+coverage/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS & Editor files
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.sw?
+
 # Environment files
 .env
 .env.*
 *.env
+!.env.example
+!**/.env.example
 
 # Credentials and private keys
 **/credentials.json
@@ -26,4 +55,6 @@ id_ed25519.*
 .docker/config.json
 
 # User-uploaded files
-/server/uploads/
+server/uploads/
+uploads/
+!server/uploads/.gitkeep

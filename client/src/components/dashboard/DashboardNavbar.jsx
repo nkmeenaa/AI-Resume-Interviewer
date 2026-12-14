@@ -18,7 +18,7 @@ const DashboardNavbar = () => {
           <Sparkles size={16} />
         </span>
         <span className="text-xl font-bold tracking-tight">
-          Interview<span className="text-blue-600">AI</span>
+          Prep<span className="text-blue-600">Veda</span>
         </span>
       </Link>
 

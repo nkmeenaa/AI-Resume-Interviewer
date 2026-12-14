@@ -18,7 +18,7 @@ const AuthLayout = ({ children, maxWidth = 'max-w-md' }) => {
             <Sparkles size={18} />
           </span>
           <span className="text-lg font-bold tracking-tight">
-            Interview<span className="text-blue-600">AI</span>
+            Prep<span className="text-blue-600">Veda</span>
           </span>
         </Link>
 
@@ -37,7 +37,7 @@ const AuthLayout = ({ children, maxWidth = 'max-w-md' }) => {
       </div>
 
       <p className="relative z-10 text-center text-xs text-slate-500">
-        Secure JWT authentication • InterviewAI Platform
+        Secure JWT authentication • PrepVeda Platform
       </p>
     </div>
   )

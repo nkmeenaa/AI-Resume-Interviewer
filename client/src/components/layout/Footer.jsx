@@ -17,7 +17,7 @@ const Footer = () => {
                 <Sparkles size={18} />
               </span>
               <span className="text-xl font-bold tracking-tight">
-                Interview<span className="text-blue-600">AI</span>
+                Prep<span className="text-blue-600">Veda</span>
               </span>
             </Link>
 
@@ -97,7 +97,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 text-xs text-slate-500 sm:flex-row">
-          <p>© {year} InterviewAI. All rights reserved.</p>
+          <p>© {year} PrepVeda. All rights reserved.</p>
           <p>Built for smarter technical & behavioral interview prep.</p>
         </div>
       </Container>

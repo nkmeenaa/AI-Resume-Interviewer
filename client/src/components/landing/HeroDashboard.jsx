@@ -25,7 +25,7 @@ const HeroDashboard = () => {
               <Sparkles size={20} />
             </div>
             <div>
-              <p className="text-sm font-semibold text-slate-900">AI Interview Workspace</p>
+              <p className="text-sm font-semibold text-slate-900">PrepVeda Workspace</p>
               <p className="text-xs text-slate-500">Full-Stack Engineer • Live Evaluation</p>
             </div>
           </div>
