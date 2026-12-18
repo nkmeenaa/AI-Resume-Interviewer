@@ -60,3 +60,5 @@ id_ed25519.*
 !/server/uploads/.gitkeep
 uploads/
 README.md
+
+.vscode
