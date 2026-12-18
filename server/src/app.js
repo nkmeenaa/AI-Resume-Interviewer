@@ -46,7 +46,7 @@ app.use(express.json())
 app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
-    message: 'PrepVeda API is running',
+    message: 'PrepVedaAi API is running',
   })
 })
 

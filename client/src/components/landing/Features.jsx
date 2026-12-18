@@ -2,9 +2,9 @@ import { motion } from 'framer-motion'
 import {
   BarChart3,
   BrainCircuit,
+  BookOpen,
   FileSearch,
   MessageSquareCheck,
-  Sparkles,
   Target,
 } from 'lucide-react'
 import Container from '../ui/Container'
@@ -48,7 +48,7 @@ const features = [
     accent: 'text-amber-700 bg-amber-50 border-amber-200',
   },
   {
-    icon: Sparkles,
+    icon: BookOpen,
     title: 'Actionable Topic Roadmaps',
     description:
       'Every completed interview generates recommended topics to study next so your prep stays focused and efficient.',

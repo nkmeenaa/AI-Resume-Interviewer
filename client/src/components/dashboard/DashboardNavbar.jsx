@@ -1,4 +1,4 @@
-import { Bell, LogOut, Sparkles, UserCircle } from 'lucide-react'
+import { Bell, LogOut, UserCircle } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import useAuth from '../../hooks/useAuth'
 
@@ -13,12 +13,10 @@ const DashboardNavbar = () => {
 
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-slate-200/80 bg-white/90 px-6 backdrop-blur-md sm:px-8">
-      <Link to="/dashboard" className="flex items-center gap-2.5 text-slate-900">
-        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-sm shadow-blue-500/20">
-          <Sparkles size={16} />
-        </span>
+      <Link to="/" className="flex items-center gap-2.5 text-slate-900">
+        <img src="/prepveda-mark.png" alt="" className="h-12 w-12 rounded-lg object-contain" />
         <span className="text-xl font-bold tracking-tight">
-          Prep<span className="text-blue-600">Veda</span>
+          Prep<span className="text-blue-600">VedaAI</span>
         </span>
       </Link>
 

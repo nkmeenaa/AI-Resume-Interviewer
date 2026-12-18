@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Container from '../ui/Container'
 import Button from '../ui/Button'
 import useAuth from '../../hooks/useAuth'
@@ -18,7 +18,6 @@ const CTA = () => {
 
           <div className="relative z-10 mx-auto max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-xs font-semibold text-blue-700 shadow-2xs">
-              <Sparkles size={14} />
               Ready in under 60 seconds
             </span>
 

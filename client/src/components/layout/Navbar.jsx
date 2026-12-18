@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Sparkles, Menu, X, ArrowRight } from 'lucide-react'
+import { Menu, X, ArrowRight } from 'lucide-react'
 import Container from '../ui/Container'
 import Button from '../ui/Button'
 import useAuth from '../../hooks/useAuth'
@@ -24,11 +24,13 @@ const Navbar = () => {
         <div className="flex h-20 items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link to="/" className="group flex items-center gap-2.5 text-slate-900">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-md shadow-blue-500/20 transition-transform duration-200 group-hover:scale-105">
-              <Sparkles size={18} />
-            </span>
+            <img
+              src="/prepveda-mark.png"
+              alt=""
+              className="h-14 w-14 rounded-lg object-contain transition-transform duration-200 group-hover:scale-105"
+            />
             <span className="text-xl font-bold tracking-tight">
-              Prep<span className="text-blue-600">Veda</span>
+              Prep<span className="text-blue-600">VedaAI</span>
             </span>
           </Link>
 

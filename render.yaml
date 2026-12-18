@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: prepveda-server
+    name: PrepVedaAi-server
     runtime: node
     rootDir: server
     plan: free

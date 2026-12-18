@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, CheckCircle2, Play, Sparkles } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Play } from 'lucide-react'
 import Button from '../ui/Button'
 import Container from '../ui/Container'
 import Badge from '../ui/Badge'
@@ -39,7 +39,6 @@ const Hero = () => {
             transition={{ duration: 0.5 }}
           >
             <Badge>
-              <Sparkles size={14} className="text-blue-600" />
               AI-Powered Interview Platform
             </Badge>
 

@@ -186,9 +186,7 @@ const Profile = () => {
 
         <section>
           <h2 className="text-2xl font-bold text-slate-900">Performance Overview</h2>
-          <p className="mt-2 text-slate-600">
-            Your complete activity across PrepVeda.
-          </p>
+          <p className="mt-2 text-slate-600">Your complete activity across PrepVedaAI.</p>
 
           <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-5">
             <ProfileStatCard

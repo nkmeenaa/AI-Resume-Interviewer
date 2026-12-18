@@ -5,7 +5,6 @@ import toast from 'react-hot-toast'
 import {
   CheckCircle2,
   AlertTriangle,
-  Sparkles,
   CircleOff,
   ChevronDown,
   LoaderCircle,
@@ -671,7 +670,7 @@ const renderInsightChip = (label, active) => (
     }`}
   >
     {active ? (
-      <Sparkles size={18} className="animate-pulse text-emerald-600" />
+      <CheckCircle2 size={18} className="animate-pulse text-emerald-600" />
     ) : (
       <CircleOff size={18} />
     )}

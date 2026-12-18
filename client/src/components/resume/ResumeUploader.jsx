@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { UploadCloud, FileText, X, Briefcase, ChevronDown, Sparkles } from 'lucide-react'
+import { UploadCloud, FileText, X, Briefcase, ChevronDown } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 import Button from '../ui/Button'
@@ -102,7 +102,6 @@ const ResumeUploader = ({ setAnalysis, onUploadSuccess }) => {
                 </span>
                 {jobDescription.trim() && (
                   <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
-                    <Sparkles size={11} />
                     JD Match Active
                   </span>
                 )}

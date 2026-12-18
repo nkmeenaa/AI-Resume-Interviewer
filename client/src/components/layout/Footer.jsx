@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { Sparkles } from 'lucide-react'
 import Container from '../ui/Container'
 import useAuth from '../../hooks/useAuth'
 
@@ -13,11 +12,9 @@ const Footer = () => {
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <Link to="/" className="inline-flex items-center gap-2.5 text-slate-900">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-sm shadow-blue-500/20">
-                <Sparkles size={18} />
-              </span>
+              <img src="/prepveda-mark.png" alt="" className="h-14 w-14 rounded-lg object-contain" />
               <span className="text-xl font-bold tracking-tight">
-                Prep<span className="text-blue-600">Veda</span>
+                Prep<span className="text-blue-600">VedaAI</span>
               </span>
             </Link>
 
@@ -97,7 +94,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 text-xs text-slate-500 sm:flex-row">
-          <p>© {year} PrepVeda. All rights reserved.</p>
+          <p>© {year} PrepVedaAI. All rights reserved.</p>
           <p>Built for smarter technical & behavioral interview prep.</p>
         </div>
       </Container>

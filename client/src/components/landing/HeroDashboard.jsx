@@ -1,4 +1,4 @@
-import { CheckCircle2, FileText, Mic, Sparkles, TrendingUp } from 'lucide-react'
+import { CheckCircle2, FileText, Mic, TrendingUp } from 'lucide-react'
 
 const matchedSkills = ['React', 'Node.js', 'TypeScript', 'REST APIs', 'MongoDB']
 
@@ -21,11 +21,9 @@ const HeroDashboard = () => {
         {/* Top window bar */}
         <div className="flex items-center justify-between border-b border-slate-100 pb-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-              <Sparkles size={20} />
-            </div>
+            <img src="/prepveda-mark.png" alt="" className="h-14 w-14 rounded-xl object-contain" />
             <div>
-              <p className="text-sm font-semibold text-slate-900">PrepVeda Workspace</p>
+              <p className="text-sm font-semibold text-slate-900">PrepVedaAI Workspace</p>
               <p className="text-xs text-slate-500">Full-Stack Engineer • Live Evaluation</p>
             </div>
           </div>

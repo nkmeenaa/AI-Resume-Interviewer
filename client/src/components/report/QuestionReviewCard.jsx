@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CheckCircle2, ChevronDown, Lightbulb, Sparkles } from 'lucide-react'
+import { CheckCircle2, ChevronDown, Lightbulb } from 'lucide-react'
 
 const QuestionReviewCard = ({ question, index }) => {
   const [showIdeal, setShowIdeal] = useState(false)
@@ -82,7 +82,7 @@ const QuestionReviewCard = ({ question, index }) => {
             aria-expanded={showIdeal}
             className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
           >
-            <Sparkles size={14} />
+            <Lightbulb size={14} />
             {showIdeal ? 'Hide Suggested Strong Answer' : 'View Suggested Strong Answer'}
             <ChevronDown
               size={14}
